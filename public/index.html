@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Parking Dashboard</title>
+
+    <link rel="stylesheet" href="sytle.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>SMART PARKING</h1>
+        <p>IoT Parking Monitoring System</p>
+    </header>
+
+    <main class="container">
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>Total Slot</span>
+                <h2 id="totalSlots">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Slot Kosong</span>
+                <h2 id="availableSlots">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Slot Terisi</span>
+                <h2 id="occupiedSlots">0</h2>
+            </div>
+        </section>
+
+        <section class="parking-section">
+            <div class="section-header">
+                <h2>Parking Overview</h2>
+
+                <p>
+                    Update:
+                    <span id="lastUpdate">--:--:--</span>
+                </p>
+            </div>
+
+            <div id="parkingGrid" class="parking-grid">
+                <p>Memuat data parkir...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
