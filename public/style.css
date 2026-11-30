@@ -1,0 +1,449 @@
+:root {
+    --bg-main: #f5f3ff;
+    --bg-card: #ffffff;
+    --bg-subtle: #ede9fe;
+    --bg-header: #1e1b4b;
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --text-header: #f9fafb;
+    --border-color: #e5e7eb;
+    --accent: #7c3aed;
+    --accent-text: #ffffff;
+
+    --avail-bg: #f0fdf4;
+    --avail-border: #16a34a;
+    --avail-badge-bg: #dcfce7;
+    --avail-badge-text: #166534;
+
+    --occ-bg: #fef2f2;
+    --occ-border: #dc2626;
+    --occ-badge-bg: #fee2e2;
+    --occ-badge-text: #991b1b;
+}
+
+body.dark {
+    --bg-main: #13111c;
+    --bg-card: #1c1929;
+    --bg-subtle: #28243b;
+    --bg-header: #171424;
+    --text-main: #f3f4f6;
+    --text-muted: #a1a1aa;
+    --text-header: #f3f4f6;
+    --border-color: #2f2a45;
+    --accent: #8b5cf6;
+    --accent-text: #ffffff;
+
+    --avail-bg: #13241b;
+    --avail-border: #22c55e;
+    --avail-badge-bg: #163826;
+    --avail-badge-text: #86efac;
+
+    --occ-bg: #261518;
+    --occ-border: #ef4444;
+    --occ-badge-bg: #3d1c22;
+    --occ-badge-text: #fca5a5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.5;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Topbar & Hamburger */
+.topbar {
+    background: var(--bg-header);
+    color: var(--text-header);
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand h1 {
+    font-size: 20px;
+    letter-spacing: 0.4px;
+}
+
+.brand p {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.icon-btn {
+    background: transparent;
+    color: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.icon-btn span {
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+}
+
+.theme-btn {
+    background: var(--accent);
+    color: var(--accent-text);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.theme-btn:hover {
+    opacity: 0.9;
+}
+
+/* Drawer Menu */
+.nav-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 20;
+}
+
+.nav-backdrop.show {
+    display: block;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: -270px;
+    width: 270px;
+    height: 100%;
+    background: var(--bg-card);
+    border-right: 1px solid var(--border-color);
+    z-index: 30;
+    padding: 20px;
+    transition: left 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.side-menu.open {
+    left: 0;
+}
+
+.side-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.side-menu .icon-btn {
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-item {
+    text-align: left;
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.menu-item:hover {
+    background: var(--bg-subtle);
+}
+
+.menu-item.active {
+    background: var(--accent);
+    color: var(--accent-text);
+}
+
+/* Layout & col-sm helper */
+.container {
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 0 20px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.row-grid {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 18px;
+    margin-left: -10px;
+    margin-right: -10px;
+}
+
+[class*="col-sm-"] {
+    width: 100%;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+@media (min-width: 576px) {
+    .col-sm-4 {
+        width: 33.3333%;
+    }
+
+    .col-sm-6 {
+        width: 50%;
+    }
+}
+
+/* Stats & Sections */
+.stats {
+    margin-bottom: 20px;
+}
+
+.stat-card,
+.parking-section,
+.about-header,
+.member-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.stat-card {
+    padding: 20px;
+    height: 100%;
+}
+
+.stat-card span {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin-top: 8px;
+}
+
+.parking-section {
+    padding: 22px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.section-header p,
+.loading-text {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.loading-text {
+    padding: 10px;
+}
+
+/* Slot Cards (kompatibel dengan render dari app.js) */
+.slot-card {
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    padding: 18px;
+    background: var(--bg-card);
+    height: 100%;
+}
+
+.slot-card.available {
+    border-color: var(--avail-border);
+    background: var(--avail-bg);
+}
+
+.slot-card.occupied {
+    border-color: var(--occ-border);
+    background: var(--occ-bg);
+}
+
+.slot-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.slot-name {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.status-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+}
+
+.available .status-badge {
+    background: var(--avail-badge-bg);
+    color: var(--avail-badge-text);
+}
+
+.occupied .status-badge {
+    background: var(--occ-badge-bg);
+    color: var(--occ-badge-text);
+}
+
+.car-area {
+    display: flex;
+    justify-content: center;
+    padding: 22px 0;
+}
+
+.car-icon {
+    font-size: 48px;
+}
+
+.slot-details {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.slot-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.slot-actions button {
+    flex: 1;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.btn-blue {
+    background: var(--accent);
+    color: var(--accent-text);
+}
+
+.btn-light {
+    background: var(--bg-subtle);
+    color: var(--text-main);
+}
+
+.slot-actions button:hover {
+    opacity: 0.88;
+}
+
+.error-message {
+    color: var(--occ-border);
+    padding: 12px;
+}
+
+/* Anggota Kelompok */
+.about-header {
+    padding: 20px 22px;
+    margin-bottom: 18px;
+}
+
+.about-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.member-card {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 100%;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.member-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.member-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: center top;
+    background: var(--bg-subtle);
+    border: 2px solid var(--accent);
+    flex-shrink: 0;
+}
+
+.member-info h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.member-info p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.member-info strong {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+@media (max-width: 575px) {
+    .member-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}       

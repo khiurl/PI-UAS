@@ -1,60 +1,216 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Smart Parking Dashboard</title>
-
-    <link rel="stylesheet" href="sytle.css">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+    <div id="navBackdrop" class="nav-backdrop"></div>
 
-    <header class="header">
-        <h1>SMART PARKING</h1>
-        <p>IoT Parking Monitoring System</p>
+    <aside id="sideMenu" class="side-menu" aria-label="Navigasi Utama">
+        <div class="side-menu-header">
+            <span>Menu Alakadarnya</span>
+            <button id="closeMenuBtn" class="icon-btn" type="button" aria-label="Tutup menu">&times;</button>
+        </div>
+        <nav class="menu-list">
+            <button class="menu-item active" data-page="dashboard" type="button">Dashboard</button>
+            <button class="menu-item" data-page="about" type="button">Anggota Kelompok</button>
+        </nav>
+    </aside>
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <button id="hamburgerBtn" class="icon-btn" type="button" aria-label="Buka menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="brand">
+                <h1>SMART PARKING</h1>
+                <p>IoT Parking Monitoring System</p>
+            </div>
+        </div>
+
+        <button id="themeToggleBtn" class="theme-btn" type="button">Dark Mode</button>
     </header>
 
     <main class="container">
-
-        <section class="stats">
-            <div class="stat-card">
-                <span>Total Slot</span>
-                <h2 id="totalSlots">0</h2>
+        <!-- HALAMAN DASHBOARD -->
+        <section id="page-dashboard" class="page active">
+            <div class="row-grid stats">
+                <div class="col-sm-4">
+                    <div class="stat-card">
+                        <span>Total Slot</span>
+                        <h2 id="totalSlots">0</h2>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="stat-card">
+                        <span>Slot Kosong</span>
+                        <h2 id="availableSlots">0</h2>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="stat-card">
+                        <span>Slot Terisi</span>
+                        <h2 id="occupiedSlots">0</h2>
+                    </div>
+                </div>
             </div>
 
-            <div class="stat-card">
-                <span>Slot Kosong</span>
-                <h2 id="availableSlots">0</h2>
-            </div>
+            <div class="parking-section">
+                <div class="section-header">
+                    <h2>Parking Overview</h2>
+                    <p>Update: <span id="lastUpdate">--:--:--</span></p>
+                </div>
 
-            <div class="stat-card">
-                <span>Slot Terisi</span>
-                <h2 id="occupiedSlots">0</h2>
+                <div id="parkingGrid" class="row-grid parking-grid">
+                    <p class="loading-text">Memuat data parkir...</p>
+                </div>
             </div>
         </section>
 
-        <section class="parking-section">
-            <div class="section-header">
-                <h2>Parking Overview</h2>
-
-                <p>
-                    Update:
-                    <span id="lastUpdate">--:--:--</span>
-                </p>
+        <!-- HALAMAN ANGGOTA KELOMPOK -->
+        <section id="page-about" class="page">
+            <div class="about-header">
+                <h2>Anggota Kelompok</h2>
+                <p>Orang-orang hebat dibalik suksenya project ini, hahay</p>
             </div>
 
-            <div id="parkingGrid" class="parking-grid">
-                <p>Memuat data parkir...</p>
+            <div class="row-grid team-grid">
+                <!-- Ganti data & foto sesuai anggota kelompokmu -->
+                <div class="col-sm-6">
+                    <article class="member-card">
+                        <img src="assets/anggota-1.jpg" alt="Foto Anggota 1" class="member-photo">
+                        <div class="member-info">
+                            <h3>Khoirul "Rahul" Huda</h3>
+                            <p><strong>Kelas: TRK 3B</strong>
+                            <p><strong>NIM: 256661050</strong>
+                            <p><strong>Peran:</strong> Ketua Kelompok, motto dia hanyalah "nyantai sampe deadline" (padahal semua tugasnya di ambil semua sama dia)</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-sm-6">
+                    <article class="member-card">
+                        <img src="assets/anggota-2.jpg" alt="Foto Anggota 2" class="member-photo">
+                        <div class="member-info">
+                            <h3>Nabil Alfarizki</h3>
+                            <p><strong>Kelas: TRK 3B</strong>
+                            <p><strong>NIM: 256661058</strong>
+                            <p><strong>Peran:</strong> Merangkai alat sampe berhasil, walau ngambek mulu. when yaHHHHHHH</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-sm-6">
+                    <article class="member-card">
+                        <img src="assets/anggota-3.jpg" alt="Foto Anggota 3" class="member-photo">
+                        <div class="member-info">
+                            <h3>Muhammad Raihan "Wakatobi" Ramadhan</h3>
+                            <p><strong>Kelas: TRK 3B</strong>
+                            <p><strong>NIM: 256661056</strong>
+                            <p><strong>Peran:</strong> Front-End handal walau pake ai, kerjanya pas late game karena disuruh santai sama Huda..</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-sm-6">
+                    <article class="member-card">
+                        <img src="assets/anggota-4.jpg" alt="Foto Anggota 4" class="member-photo">
+                        <div class="member-info">
+                            <h3>Putra Naimar Alzero Rahmad Fahrezi</h3>
+                            <p><strong>Kelas: TRK 3B</strong>
+                            <p><strong>NIM: 256661040</strong> 
+                            <p><strong>Peran:</strong> Dokumentasi, biar keliatan kerja beneran. Foto nya aja pake baju UKM Jurnalistik, pasti niat dokumentasinya dari awal sampe akhir </p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-sm-6">
+                    <article class="member-card">
+                        <img src="assets/anggota-5.jpeg" alt="Foto Anggota 5" class="member-photo">
+                        <div class="member-info">
+                            <h3>Saputra Dewa Ramadhan</h3>
+                            <p><strong>Kelas: TRK 3B</strong>
+                            <p><strong>NIM: 256661052</strong>
+                            <p><strong>Peran:</strong> Bikin laporan, nanti kalau nabil ngambek, dia berubah jadi dewa gacor sesuai foto profil nya ni</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-sm-6">
+                    <article class="member-card">
+                        <img src="assets/anggota-6.jpg" alt="Foto Anggota 6" class="member-photo">
+                        <div class="member-info">
+                            <h3>Adrian Gio Mahestu</h3>
+                            <p><strong>Kelas: TRK 3B</strong>
+                            <p><strong>NIM: 256661035</strong> 
+                            <p><strong>Peran:</strong> Support system kelompok biar alat nya berhasil sekaligus menyemangati anggota nya, yeayy \(≧⁠▽⁠≦)/</p>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
-
     </main>
 
-    <script src="/socket.io/socket.io.js"></script>
-    <script src="app.js"></script>
+    <script>
+        (function () {
+            const hamburgerBtn = document.getElementById("hamburgerBtn");
+            const closeMenuBtn = document.getElementById("closeMenuBtn");
+            const sideMenu = document.getElementById("sideMenu");
+            const navBackdrop = document.getElementById("navBackdrop");
+            const menuItems = document.querySelectorAll(".menu-item");
+            const pages = document.querySelectorAll(".page");
+            const themeToggleBtn = document.getElementById("themeToggleBtn");
 
+            function openMenu() {
+                sideMenu.classList.add("open");
+                navBackdrop.classList.add("show");
+            }
+
+            function closeMenu() {
+                sideMenu.classList.remove("open");
+                navBackdrop.classList.remove("show");
+            }
+
+            hamburgerBtn.addEventListener("click", openMenu);
+            closeMenuBtn.addEventListener("click", closeMenu);
+            navBackdrop.addEventListener("click", closeMenu);
+
+            menuItems.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const targetPage = btn.getAttribute("data-page");
+
+                    menuItems.forEach((item) => item.classList.remove("active"));
+                    btn.classList.add("active");
+
+                    pages.forEach((page) => {
+                        page.classList.toggle("active", page.id === "page-" + targetPage);
+                    });
+
+                    closeMenu();
+                });
+            });
+
+            function applyTheme(isDark) {
+                document.body.classList.toggle("dark", isDark);
+                themeToggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+                localStorage.setItem("smartParkingDarkMode", isDark ? "1" : "0");
+            }
+
+            const savedTheme = localStorage.getItem("smartParkingDarkMode") === "1";
+            applyTheme(savedTheme);
+
+            themeToggleBtn.addEventListener("click", () => {
+                applyTheme(!document.body.classList.contains("dark"));
+            });
+        })();
+    </script>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="./app.js"></script>
 </body>
 </html>

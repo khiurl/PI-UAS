@@ -9,7 +9,7 @@ const server = http.createServer(app);
 const io = new Server(server);  
 
 const PORT = 3000;
-const AMBANG_CM = 50    ;
+const AMBANG_CM = 50;
 
 // Middleware
 app.use(cors());
